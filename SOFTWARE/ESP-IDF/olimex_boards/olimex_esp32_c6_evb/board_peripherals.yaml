@@ -1,0 +1,107 @@
+# Olimex ESP32-C6-EVB Rev A
+peripherals:
+  - name: gpio_relay_1
+    type: gpio
+    role: io
+    config:
+      pin: 10
+      mode: GPIO_MODE_OUTPUT
+      default_level: 0
+
+  - name: gpio_relay_2
+    type: gpio
+    role: io
+    config:
+      pin: 11
+      mode: GPIO_MODE_OUTPUT
+      default_level: 0
+
+  - name: gpio_relay_3
+    type: gpio
+    role: io
+    config:
+      pin: 22
+      mode: GPIO_MODE_OUTPUT
+      default_level: 0
+
+  - name: gpio_relay_4
+    type: gpio
+    role: io
+    config:
+      pin: 23
+      mode: GPIO_MODE_OUTPUT
+      default_level: 0
+
+  # Active-low optocoupler inputs with external pull-ups.
+  - name: gpio_opto_1
+    type: gpio
+    role: io
+    config:
+      pin: 1
+      mode: GPIO_MODE_INPUT
+
+  - name: gpio_opto_2
+    type: gpio
+    role: io
+    config:
+      pin: 2
+      mode: GPIO_MODE_INPUT
+
+  - name: gpio_opto_3
+    type: gpio
+    role: io
+    config:
+      pin: 3
+      mode: GPIO_MODE_INPUT
+
+  - name: gpio_opto_4
+    type: gpio
+    role: io
+    config:
+      pin: 15
+      mode: GPIO_MODE_INPUT
+
+  - name: gpio_user_button
+    type: gpio
+    role: io
+    config:
+      pin: 9
+      mode: GPIO_MODE_INPUT
+      pull_up: true
+
+  - name: gpio_user_led
+    type: gpio
+    role: io
+    config:
+      pin: 8
+      mode: GPIO_MODE_OUTPUT
+      default_level: 1
+
+  - name: i2c_uext
+    type: i2c
+    role: master
+    config:
+      port: 0
+      pins:
+        sda: 6
+        scl: 7
+
+  - name: uart_uext
+    type: uart
+    config:
+      uart_num: 1
+      tx_io_num: 5
+      rx_io_num: 4
+      uart_config:
+        baud_rate: 115200
+
+  # CS (GPIO21) belongs to the attached SPI device.
+  - name: spi_uext
+    type: spi
+    role: master
+    config:
+      spi_bus_config:
+        spi_port: SPI2_HOST
+        sclk_io_num: 19
+        miso_io_num: 20
+        mosi_io_num: 18

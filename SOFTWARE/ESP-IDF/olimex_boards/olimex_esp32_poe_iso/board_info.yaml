@@ -1,0 +1,5 @@
+board: olimex_esp32_poe_iso
+chip: esp32
+version: 1.0.0
+description: "Olimex ESP32-POE-ISO Rev O"
+manufacturer: Olimex

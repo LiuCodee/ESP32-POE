@@ -10,6 +10,10 @@ Low-power design consuming less then 100uA in deep sleep mode!
 
 Product page: https://www.olimex.com/Products/IoT/ESP32/ESP32-POE/open-source-hardware
 
+## ESP-IDF
+
+[Olimex boards for ESP Board Manager](SOFTWARE/ESP-IDF/olimex_boards/) provides board definitions and build instructions for ESP32-POE and six other Olimex boards. This component is licensed under Apache-2.0.
+
 ## License
 * Hardware is released under Apache 2.0 License
 * Software is released under GPL3 License

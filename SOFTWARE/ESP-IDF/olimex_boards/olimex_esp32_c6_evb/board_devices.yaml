@@ -1,0 +1,55 @@
+# Olimex ESP32-C6-EVB Rev A
+devices:
+  - name: relay_1
+    type: gpio_ctrl
+    config:
+      active_level: 1
+      default_level: 0
+      init_level: 0
+    peripherals:
+      - gpio_name: gpio_relay_1
+
+  - name: relay_2
+    type: gpio_ctrl
+    config:
+      active_level: 1
+      default_level: 0
+      init_level: 0
+    peripherals:
+      - gpio_name: gpio_relay_2
+
+  - name: relay_3
+    type: gpio_ctrl
+    config:
+      active_level: 1
+      default_level: 0
+      init_level: 0
+    peripherals:
+      - gpio_name: gpio_relay_3
+
+  - name: relay_4
+    type: gpio_ctrl
+    config:
+      active_level: 1
+      default_level: 0
+      init_level: 0
+    peripherals:
+      - gpio_name: gpio_relay_4
+
+  - name: user_button
+    type: button
+    sub_type: gpio
+    config:
+      active_level: 0
+      disable_pull: false
+    peripherals:
+      - gpio_name: gpio_user_button
+
+  - name: user_led
+    type: gpio_ctrl
+    config:
+      active_level: 0
+      default_level: 1
+      init_level: 1
+    peripherals:
+      - gpio_name: gpio_user_led

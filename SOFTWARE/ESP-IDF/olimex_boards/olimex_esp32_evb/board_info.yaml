@@ -1,0 +1,5 @@
+board: olimex_esp32_evb
+chip: esp32
+version: 1.0.0
+description: "Olimex ESP32-EVB Rev L"
+manufacturer: Olimex

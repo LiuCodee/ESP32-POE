@@ -1,0 +1,129 @@
+# Olimex ESP32-P4-PC Rev D
+peripherals:
+  # R49 pulls VR2 enable high. Leave it high-impedance as in the demo.
+  # There is no separate PA enable. GPIO53 is UEXT MOSI.
+  - name: gpio_codec_power
+    type: gpio
+    role: io
+    config:
+      pin: 6
+      mode: GPIO_MODE_INPUT
+
+  - name: i2c_master
+    type: i2c
+    role: master
+    config:
+      port: 1
+      pins:
+        sda: 7
+        scl: 8
+
+  # Directions are from the MCU. U8 DSDIN receives GPIO9, ASDOUT drives GPIO11.
+  - name: i2s_audio_out
+    type: i2s
+    role: master
+    format: std-out
+    config: &audio
+      port: 1
+      sample_rate_hz: 16000
+      data_bit_width: 16
+      ws_width: 16
+      mclk_multiple: 256
+      slot_mode: I2S_SLOT_MODE_MONO
+      slot_mask: I2S_STD_SLOT_LEFT
+      pins:
+        mclk: 13
+        bclk: 12
+        ws: 10
+        dout: 9
+        din: 11
+
+  - name: i2s_audio_in
+    type: i2s
+    role: master
+    format: std-in
+    config: *audio
+
+  # Active-low SD supply switch, independent of the host I/O LDO.
+  - name: gpio_sd_power
+    type: gpio
+    role: io
+    config:
+      pin: 45
+      mode: GPIO_MODE_OUTPUT
+      default_level: 1
+
+  # Keep the pad under RMII control during normal initialization.
+  - name: gpio_boot_button
+    type: gpio
+    role: io
+    init_skip: true
+    config:
+      pin: 35
+      mode: GPIO_MODE_INPUT
+
+  - name: gpio_user_led
+    type: gpio
+    role: io
+    config:
+      pin: 2
+      mode: GPIO_MODE_OUTPUT
+      default_level: 1
+
+  - name: i2c_uext
+    type: i2c
+    role: master
+    config:
+      port: 0
+      pins:
+        sda: 22
+        scl: 23
+
+  # UEXT1 CS (GPIO5) belongs to the attached SPI device.
+  - name: spi_uext
+    type: spi
+    role: master
+    config:
+      spi_bus_config:
+        spi_port: SPI2_HOST
+        sclk_io_num: 4
+        miso_io_num: 54
+        mosi_io_num: 53
+
+  # R12 pulls up to SD1_VDD. The socket switch closes to ground.
+  - name: gpio_sd_detect
+    type: gpio
+    role: io
+    config:
+      pin: 3
+      mode: GPIO_MODE_INPUT
+
+  # R54 releases XRSTJ. Leave the pad untouched until explicitly requested.
+  - name: gpio_usb_hub_reset
+    type: gpio
+    role: io
+    init_skip: true
+    config:
+      pin: 21
+      mode: GPIO_MODE_OUTPUT
+      default_level: 1
+
+  # GPIO20, close BAT_SENS_E1 and BAT_SENS_E2 for the battery divider.
+  - name: adc_battery
+    type: adc
+    role: oneshot
+    init_skip: true
+    config:
+      unit_id: ADC_UNIT_1
+      channel_id: 4
+      atten: ADC_ATTEN_DB_12
+      bit_width: ADC_BITWIDTH_DEFAULT
+
+  # PWR_SENS_E1 is open by default. GPIO32 has no ADC channel.
+  - name: gpio_external_power
+    type: gpio
+    role: io
+    init_skip: true
+    config:
+      pin: 32
+      mode: GPIO_MODE_INPUT

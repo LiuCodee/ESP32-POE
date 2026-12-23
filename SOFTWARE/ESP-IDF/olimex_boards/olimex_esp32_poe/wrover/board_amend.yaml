@@ -1,0 +1,6 @@
+version: "1.0"
+description: Use the olimex_esp32_poe WROVER assembly with PSRAM.
+
+apply:
+  - wrover.yaml
+  - sdkconfig.defaults.board

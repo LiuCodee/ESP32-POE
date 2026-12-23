@@ -1,0 +1,78 @@
+# Olimex ESP32-EVB Rev L
+devices:
+  - name: relay_1
+    type: gpio_ctrl
+    config:
+      active_level: 1
+      default_level: 0
+      init_level: 0
+    peripherals:
+      - gpio_name: gpio_relay_1
+
+  - name: relay_2
+    type: gpio_ctrl
+    config:
+      active_level: 1
+      default_level: 0
+      init_level: 0
+    peripherals:
+      - gpio_name: gpio_relay_2
+
+  - name: ethernet
+    type: ethernet
+    sub_type: emac_rmii
+    chip: lan8710a
+    config:
+      phy_config:
+        phy_addr: 0
+        reset_gpio_num: -1
+      smi_gpio:
+        mdc_num: 23
+        mdio_num: 18
+      clock_config:
+        clock_mode: EMAC_CLK_EXT_IN
+        clock_gpio: 0
+
+  # Shares CLK/CMD/D0 with UEXT SPI. Use only one interface at a time.
+  - name: fs_sdcard
+    type: fs_fat
+    sub_type: sdmmc
+    init_skip: true
+    config:
+      sub_config:
+        slot: SDMMC_HOST_SLOT_1
+        frequency: SDMMC_FREQ_DEFAULT
+        bus_width: 1
+        pins:
+          clk: 14
+          cmd: 15
+          d0: 2
+
+  - name: user_button
+    type: button
+    sub_type: gpio
+    config:
+      active_level: 0
+      disable_pull: true
+    peripherals:
+      - gpio_name: gpio_user_button
+
+  # U6 has several assembly options including SIT1051T/3.
+  - name: can_bus
+    type: custom
+    chip: sit1051t
+    init_skip: true
+    config:
+      tx_gpio_num: 5
+      rx_gpio_num: 35
+      bitrate: 500000
+
+  # LED3 via Q7 and U7 (VS1838B). The application owns the RMT channels.
+  - name: ir_transceiver
+    type: custom
+    chip: ir_rmt
+    init_skip: true
+    config:
+      tx_gpio_num: 12
+      rx_gpio_num: 39
+      carrier_freq_hz: 38000

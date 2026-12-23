@@ -1,0 +1,59 @@
+# Olimex ESP32-GATEWAY Rev I
+devices:
+  - name: phy_power
+    type: power_ctrl
+    sub_type: gpio
+    init_skip: true
+    peripherals:
+      - gpio_name: gpio_phy_power
+        active_level: 1
+
+  - name: ethernet
+    type: ethernet
+    sub_type: emac_rmii
+    chip: lan8710a
+    power_ctrl_device: phy_power
+    config:
+      phy_config:
+        phy_addr: 0
+        reset_gpio_num: -1
+      smi_gpio:
+        mdc_num: 23
+        mdio_num: 18
+      clock_config:
+        clock_mode: EMAC_CLK_OUT
+        clock_gpio: 17
+
+  # CON1 shares the card signals.
+  - name: fs_sdcard
+    type: fs_fat
+    sub_type: sdmmc
+    init_skip: true
+    config:
+      sub_config:
+        slot: SDMMC_HOST_SLOT_1
+        # Match the conservative clock in the Newest-board-revisions SD example.
+        frequency: SDMMC_FREQ_PROBING
+        bus_width: 1
+        pins:
+          clk: 14
+          cmd: 15
+          d0: 2
+
+  - name: user_button
+    type: button
+    sub_type: gpio
+    config:
+      active_level: 0
+      disable_pull: true
+    peripherals:
+      - gpio_name: gpio_user_button
+
+  - name: user_led
+    type: gpio_ctrl
+    config:
+      active_level: 1
+      default_level: 0
+      init_level: 0
+    peripherals:
+      - gpio_name: gpio_user_led

@@ -1,0 +1,77 @@
+# Olimex ESP32-C5-EVB Rev A
+peripherals:
+  - name: gpio_relay_1
+    type: gpio
+    role: io
+    config:
+      pin: 24
+      mode: GPIO_MODE_OUTPUT
+      default_level: 0
+
+  - name: gpio_relay_2
+    type: gpio
+    role: io
+    config:
+      pin: 23
+      mode: GPIO_MODE_OUTPUT
+      default_level: 0
+
+  # Active low. Numbered by OPT1/OPT2, not the swapped IN2/IN1 net labels.
+  - name: gpio_opto_1
+    type: gpio
+    role: io
+    config:
+      pin: 4
+      mode: GPIO_MODE_INPUT
+
+  - name: gpio_opto_2
+    type: gpio
+    role: io
+    config:
+      pin: 5
+      mode: GPIO_MODE_INPUT
+
+  - name: gpio_user_button
+    type: gpio
+    role: io
+    config:
+      pin: 28
+      mode: GPIO_MODE_INPUT
+      pull_up: true
+
+  - name: gpio_user_led
+    type: gpio
+    role: io
+    config:
+      pin: 27
+      mode: GPIO_MODE_OUTPUT
+      default_level: 1
+
+  - name: i2c_uext
+    type: i2c
+    role: master
+    config:
+      port: 0
+      pins:
+        sda: 9
+        scl: 8
+
+  - name: uart_uext
+    type: uart
+    config:
+      uart_num: 1
+      tx_io_num: 26
+      rx_io_num: 25
+      uart_config:
+        baud_rate: 115200
+
+  # CS (GPIO10) belongs to the attached SPI device.
+  - name: spi_uext
+    type: spi
+    role: master
+    config:
+      spi_bus_config:
+        spi_port: SPI2_HOST
+        sclk_io_num: 2
+        miso_io_num: 6
+        mosi_io_num: 7

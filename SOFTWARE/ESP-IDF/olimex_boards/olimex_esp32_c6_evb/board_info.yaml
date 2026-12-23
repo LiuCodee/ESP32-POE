@@ -1,0 +1,5 @@
+board: olimex_esp32_c6_evb
+chip: esp32c6
+version: 1.0.0
+description: "Olimex ESP32-C6-EVB Rev A"
+manufacturer: Olimex

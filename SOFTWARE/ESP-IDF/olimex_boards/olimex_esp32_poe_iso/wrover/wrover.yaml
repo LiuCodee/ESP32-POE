@@ -1,0 +1,15 @@
+version: 1.0.0
+
+# WROVER reserves GPIO16/17 for PSRAM. U8 inverts the GPIO0 clock.
+peripherals:
+  - name: i2c_uext
+    config:
+      pins:
+        scl: 33
+
+devices:
+  - name: ethernet
+    config:
+      clock_config:
+        clock_mode: EMAC_CLK_OUT
+        clock_gpio: 0

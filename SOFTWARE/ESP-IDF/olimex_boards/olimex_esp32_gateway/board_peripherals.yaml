@@ -1,0 +1,24 @@
+# Olimex ESP32-GATEWAY Rev I
+peripherals:
+  - name: gpio_phy_power
+    type: gpio
+    role: io
+    config:
+      pin: 5
+      mode: GPIO_MODE_OUTPUT
+      default_level: 0
+
+  - name: gpio_user_button
+    type: gpio
+    role: io
+    config:
+      pin: 34
+      mode: GPIO_MODE_INPUT
+
+  - name: gpio_user_led
+    type: gpio
+    role: io
+    config:
+      pin: 33
+      mode: GPIO_MODE_OUTPUT
+      default_level: 0

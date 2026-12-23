@@ -1,0 +1,5 @@
+board: olimex_esp32_p4_pc
+chip: esp32p4
+version: 1.0.0
+description: "Olimex ESP32-P4-PC Rev D"
+manufacturer: Olimex

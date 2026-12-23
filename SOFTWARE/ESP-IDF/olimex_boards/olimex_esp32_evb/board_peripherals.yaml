@@ -1,0 +1,42 @@
+# Olimex ESP32-EVB Rev L
+peripherals:
+  - name: gpio_relay_1
+    type: gpio
+    role: io
+    config:
+      pin: 32
+      mode: GPIO_MODE_OUTPUT
+      default_level: 0
+
+  - name: gpio_relay_2
+    type: gpio
+    role: io
+    config:
+      pin: 33
+      mode: GPIO_MODE_OUTPUT
+      default_level: 0
+
+  - name: gpio_user_button
+    type: gpio
+    role: io
+    config:
+      pin: 34
+      mode: GPIO_MODE_INPUT
+
+  - name: i2c_uext
+    type: i2c
+    role: master
+    config:
+      port: 0
+      pins:
+        sda: 13
+        scl: 16
+
+  - name: uart_uext
+    type: uart
+    config:
+      uart_num: 1
+      tx_io_num: 4
+      rx_io_num: 36
+      uart_config:
+        baud_rate: 115200

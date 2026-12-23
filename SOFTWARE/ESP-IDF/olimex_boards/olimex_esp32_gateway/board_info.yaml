@@ -1,0 +1,5 @@
+board: olimex_esp32_gateway
+chip: esp32
+version: 1.0.0
+description: "Olimex ESP32-GATEWAY Rev I"
+manufacturer: Olimex

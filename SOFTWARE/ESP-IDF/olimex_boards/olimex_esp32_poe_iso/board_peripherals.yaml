@@ -1,0 +1,56 @@
+# Olimex ESP32-POE-ISO Rev O (WROOM)
+peripherals:
+  - name: gpio_phy_power
+    type: gpio
+    role: io
+    config:
+      pin: 12
+      mode: GPIO_MODE_OUTPUT
+      default_level: 0
+
+  - name: gpio_user_button
+    type: gpio
+    role: io
+    config:
+      pin: 34
+      mode: GPIO_MODE_INPUT
+
+  - name: i2c_uext
+    type: i2c
+    role: master
+    config:
+      port: 0
+      pins:
+        sda: 13
+        scl: 16
+
+  - name: uart_uext
+    type: uart
+    config:
+      uart_num: 1
+      tx_io_num: 4
+      rx_io_num: 36
+      uart_config:
+        baud_rate: 115200
+
+  # GPIO39. Open one ADC1 oneshot peripheral at a time.
+  - name: adc_external_power
+    type: adc
+    role: oneshot
+    init_skip: true
+    config:
+      unit_id: ADC_UNIT_1
+      channel_id: 3
+      atten: ADC_ATTEN_DB_12
+      bit_width: ADC_BITWIDTH_DEFAULT
+
+  # GPIO35. Open one ADC1 oneshot peripheral at a time.
+  - name: adc_battery
+    type: adc
+    role: oneshot
+    init_skip: true
+    config:
+      unit_id: ADC_UNIT_1
+      channel_id: 7
+      atten: ADC_ATTEN_DB_12
+      bit_width: ADC_BITWIDTH_DEFAULT

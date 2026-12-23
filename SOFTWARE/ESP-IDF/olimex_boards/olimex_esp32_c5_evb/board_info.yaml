@@ -1,0 +1,5 @@
+board: olimex_esp32_c5_evb
+chip: esp32c5
+version: 1.0.0
+description: "Olimex ESP32-C5-EVB Rev A"
+manufacturer: Olimex
